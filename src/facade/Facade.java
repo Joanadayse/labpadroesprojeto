@@ -1,0 +1,20 @@
+package facade;
+
+import subsistema1.crm.CRMService;
+import subsistema2.cep.CepApi;
+
+public class Facade {
+	
+	
+		
+		public void migrarCliente(String nome , String cep) {
+			String cidade= CepApi.getInstancia().recuperarCidade(cep);
+		
+			String estado= CepApi.getInstancia().recuperarEstado(cep);
+			
+			CRMService.gravarCliente(nome,cep,cidade,estado);
+		}
+		
+	
+
+}
